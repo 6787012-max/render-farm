@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/yt_job.py search '\u05e9\u05d9\u05e8\u05d9\u05dd' --per 5", "merge": "", "workers": 3}
