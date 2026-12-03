@@ -78,22 +78,27 @@ def do_get(vid, cuts, client):
     os.makedirs('out', exist_ok=True)
     os.makedirs('work', exist_ok=True)
     fmt = 'bv*[height<=720]/b[height<=720]' if cuts else 'bv*[height<=720]+ba/b[height<=720]/b'
-    r = yt(['-f', fmt, '--merge-output-format', 'mp4', '-o', 'work/%(id)s.%(ext)s',
-            'https://www.youtube.com/watch?v=' + vid] + ext_args(client), 1500)
+    # The video id must not reach the job log (the log is public). So: quiet yt-dlp, a neutral file name 'v',
+    # no id in any message printed here. yt_fetch.py gives the file its id name on the Yosef side.
+    try:
+        r = yt(['--quiet', '--no-progress', '-f', fmt, '--merge-output-format', 'mp4', '-o', 'work/v.%(ext)s',
+                'https://www.youtube.com/watch?v=' + vid] + ext_args(client), 1500)
+    except subprocess.TimeoutExpired:
+        sys.exit('download timed out')
     if r.returncode:
-        sys.exit('download failed (exit %d): %s' % (r.returncode, r.stderr[-1500:]))
-    cands = [p for p in glob.glob('work/%s.*' % vid) if not p.endswith(('.part', '.ytdl'))]
+        sys.exit('download failed (exit %d): %s' % (r.returncode, r.stderr[-1500:].replace(vid, '<video>')))
+    cands = [p for p in glob.glob('work/v.*') if not p.endswith(('.part', '.ytdl'))]
     if not cands:
         sys.exit('download: no file found')
     src = cands[0]
     size = os.path.getsize(src)
-    print('downloaded %s %.1f MB' % (src, size / 1e6), flush=True)
+    print('downloaded %.1f MB' % (size / 1e6), flush=True)
     if not cuts:
         if size > MAX_FULL_BYTES:
             sys.exit('whole video is %.1f MB, over the 300 MB limit; use --cuts' % (size / 1e6))
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src, '-c', 'copy',
-                        '-movflags', '+faststart', 'out/%s.mp4' % vid], check=True)
-        print('out/%s.mp4 ready' % vid, flush=True)
+                        '-movflags', '+faststart', 'out/v.mp4'], check=True)
+        print('out/v.mp4 ready', flush=True)
         return
     for i, span in enumerate(cuts.split(','), 1):
         if '-' not in span:
@@ -102,7 +107,7 @@ def do_get(vid, cuts, client):
         ss, to = parse_t(a), parse_t(b)
         if to <= ss:
             sys.exit('bad cut %r: end is not after start' % span)
-        dst = 'out/%s_cut%d.mp4' % (vid, i)
+        dst = 'out/v_cut%d.mp4' % i
         subprocess.run(['ffmpeg', '-hide_banner', '-loglevel', 'error', '-y', '-i', src,
                         '-ss', str(ss), '-to', str(to), '-an',
                         '-vf', 'scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,setsar=1',
