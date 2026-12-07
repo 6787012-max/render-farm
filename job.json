@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && curl -sSL -A \"x/1.0\" -o \"out/Rashi_on_Arakhin.18a.json\" \"https://www.sefaria.org/api/texts/Rashi_on_Arakhin.18a?lang=he&commentary=0&pad=0\"", "merge": "", "workers": 3}
