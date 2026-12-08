@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && curl -sSL -A \"x/1.0\" -o out/sa451_11.json \"https://www.sefaria.org/api/texts/Shulchan_Arukh,_Orach_Chayim.451.11?lang=he&context=0&commentary=0\" && curl -sSL -A \"x/1.0\" -o out/mb451_11.json \"https://www.sefaria.org/api/texts/Mishnah_Berurah.451.63?lang=he&context=0&commentary=0\"; ls -la out", "merge": "", "workers": 3}
