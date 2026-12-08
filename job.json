@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && ffmpeg -hide_banner -v error -y -f lavfi -i color=c=black:s=640x360:r=12:d=5 -c:v libx264 -preset ultrafast -crf 40 -pix_fmt yuv420p out/black_test.mp4 && ls -la out", "merge": "", "workers": 3}
