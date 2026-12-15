@@ -1,0 +1,1 @@
+{"cmd": "cd srv 2>/dev/null; python3 srv_fetch.py; mkdir -p ../out; cp -r out/* ../out/ 2>/dev/null; true", "merge": "", "workers": 3}
