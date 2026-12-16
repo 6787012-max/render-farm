@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && curl -sSL -A \"x/1.0\" -o out/mishnayot_zraym_SPLIT.rar \"https://upload.taamu.co.il/mishnayot/mishnayot_zraym_SPLIT.rar\"", "merge": "", "workers": 3}
