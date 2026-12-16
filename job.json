@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/seek_render.py lessons/55/scenes/concept.html --fps 30", "merge": "python3 $FARM/runner/seek_merge.py _graphics.mp4 --sfx-dir kit/sfx && ffmpeg -v error -y -i out/_graphics.mp4 -vf scale=out_range=tv,format=yuv420p -c:v libx264 -preset veryfast -crf 16 -color_range tv -c:a copy _norm.mp4 && mv _norm.mp4 out/_graphics.mp4", "workers": 3}
