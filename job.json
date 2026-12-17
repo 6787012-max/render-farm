@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && curl -sSL -A \"x/1.0\" --max-time 600 -o out/rafael_part_a.mp3 \"https://drive.usercontent.google.com/download?id=1ammG5giKU6xK4ioG8_fLFe0a4Q2GP0w7&export=download&confirm=t\" && ls -la out", "merge": "", "workers": 3}
