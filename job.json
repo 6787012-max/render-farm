@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && while read k u; do curl -sL -m 60 -A \"toldot14-educational/1.0\" -o out/$k \"$u\"; sleep 0.4; done < u1.txt; ls out | wc -l", "merge": "", "workers": 3}
