@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out; echo ok > out/S1.txt", "merge": "", "workers": 3}
