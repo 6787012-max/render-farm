@@ -1,0 +1,1 @@
+{"cmd": "python3 graphics/tools/alpha_render.py graphics/scenes/r_S35_capsule_size.html --fps 24", "merge": "python3 graphics/tools/alpha_merge.py S35_capsule_size", "workers": 2}
