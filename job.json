@@ -1,0 +1,1 @@
+{"cmd": "python3 farm_scene.py spec.json", "merge": "", "workers": 1}
