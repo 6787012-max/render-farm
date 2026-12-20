@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/seek_render.py graphics/scenes/r_S24_notebook_hyrax.html --fps 24", "merge": "python3 $FARM/runner/seek_merge.py S24_notebook_hyrax.mp4", "workers": 2}
