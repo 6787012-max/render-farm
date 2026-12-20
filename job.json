@@ -1,0 +1,1 @@
+{"cmd": "pip install -q numpy opencv-python-headless pillow && pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q transformers && mkdir -p out && python3 render_scene.py recipes src out", "merge": "", "workers": 3}
