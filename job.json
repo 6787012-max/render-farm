@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && ffmpeg -y -v error -ss 88 -t 8 -i job/in/src.mp4 -i job/in/strip.png -filter_complex \"[0:v]fps=24,scale=1440:1080,pad=1920:1080:240:0:black[v];[v][1:v]overlay=0:H-h-40[o]\" -map \"[o]\" -an -c:v libx264 -preset medium -crf 20 -pix_fmt yuv420p out/S34_chile_three_rigs.mp4", "merge": "", "workers": 3}
