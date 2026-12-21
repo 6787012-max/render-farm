@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && python3 job/get_commons.py out", "merge": "", "workers": 3}
