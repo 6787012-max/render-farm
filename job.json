@@ -1,0 +1,1 @@
+{"cmd": "KIT_GL=1 python3 $FARM/runner/seek_render.py photos3d/scenes/r_S28.html --fps 24", "merge": "python3 $FARM/runner/seek_merge.py S28.mp4", "workers": 2}
