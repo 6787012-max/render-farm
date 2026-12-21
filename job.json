@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && python3 dl_war_v3.py", "merge": "", "workers": 3}
