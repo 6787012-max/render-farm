@@ -1,0 +1,1 @@
+{"cmd": "python3 caps_v6.py h && python3 compose_v6.py h", "merge": "", "workers": 3}
