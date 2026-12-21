@@ -1,0 +1,1 @@
+{"cmd": "mkdir -p out && cp a.txt out/b.txt", "merge": "", "workers": 3}
