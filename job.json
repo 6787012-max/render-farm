@@ -1,0 +1,1 @@
+{"cmd": "T=$((1798203420-$(date +%s))); if [ $T -gt 0 ]; then timeout $T bash run_e.sh || [ $? -eq 124 ]; fi", "merge": "", "workers": 1}
