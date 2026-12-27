@@ -1,0 +1,1 @@
+{"cmd": "EMU_APIS=\"22\" bash app/ci.sh", "merge": "", "workers": 3}
