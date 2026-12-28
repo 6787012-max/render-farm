@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/yt_job.py get $(python3 -c 'print(bytes(b ^ 167 for b in bytes.fromhex(\"d3c3f5d4ebcbdee9e9c1c0\")).decode())')", "merge": "", "workers": 3}
