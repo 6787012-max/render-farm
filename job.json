@@ -1,0 +1,1 @@
+{"cmd": "bash run_p2a.sh", "merge": "sudo apt-get install -y -q fonts-dejavu-core >/dev/null 2>&1; pip install -q --target /tmp/bm basemap-data numpy pillow && PYTHONPATH=/tmp/bm python coast_p2a.py map.png && PYTHONPATH=/tmp/bm python merge_p2a.py spec.json", "workers": 1}
