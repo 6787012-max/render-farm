@@ -1,0 +1,1 @@
+{"cmd": "BARCHI_ROOT=$PWD python3 build.py", "merge": "", "workers": 3}
