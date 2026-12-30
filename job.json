@@ -1,0 +1,1 @@
+{"cmd": "P4_FRAMES=../lists/p4_job_4a_pre.json bash code/run_shard_p4.sh", "merge": "", "workers": 1}
