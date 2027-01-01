@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/seek_render.py scene42a.html --fps 25", "merge": "python3 $FARM/runner/seek_merge.py s42a.mp4 --sfx-dir kit/sfx && mkdir -p out/frames && ffmpeg -hide_banner -loglevel error -i out/s42a.mp4 -vf fps=1/1.6,scale=640:-2 out/frames/f_%02d.jpg", "workers": 3}
