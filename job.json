@@ -1,0 +1,1 @@
+{"cmd": "python3 $FARM/runner/seek_render.py s19.html --fps 25 && bash concat_parts.sh s19.mp4", "merge": "", "workers": 3}
